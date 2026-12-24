@@ -1,6 +1,8 @@
 # Realm Companion for Windows
 
-[Download Realm Companion](https://github.com/DadFlash/Realm-Companion-Releases/releases)
+**[Download Realm Companion for Windows](https://github.com/DadFlash/Realm-Companion-Releases/releases)**
+
+For all five themes, open the link above and click **Download all five themes in one ZIP**. Choose **Extract All** and double-click `START_COMPANION.bat` in the new folder. Ignore the green Code button.
 
 Look for **Pre-release** if you want to test a development build. If there are no releases yet, no download is available. The game is installed separately.
 
