@@ -8,12 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 40c2773cdd7f25743c95e72b10396e78d91eaa68
+          ref: 7fb928b0229fa05cc4c90504464a2fdd5c633cb8
           persist-credentials: false
       - name: Verify files and attach to draft only
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS.txt
-          test "$(gh release view v2.7.2-dev.2 --json isDraft --jq .isDraft)" = true
-          gh release upload v2.7.2-dev.2 *.zip SHA256SUMS.txt
+          test "$(gh release view v2.7.2-dev.4 --json isDraft --jq .isDraft)" = true
+          gh release upload v2.7.2-dev.4 *.zip SHA256SUMS.txt
