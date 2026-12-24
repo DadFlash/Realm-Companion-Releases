@@ -1,0 +1,6 @@
+0917f7986d79492a9364e60e89ff6c2aaffbf4a5fdfcebeb00950028c6dd1c0a  Realm-Companion-V2.7.2-dev.2-Crimson-Wyrm.zip
+2040e6994277b7455fdf3f0263c1ed91956f9ec5b9fdff35575c64ee533f5083  Realm-Companion-V2.7.2-dev.2-Realm-Classic.zip
+56dac0fd3786b56167b585d29829a3451bd5ba0a03b3e4333bc06a91e76c2c9d  Realm-Companion-V2.7.2-dev.2-Frostborn.zip
+1008f215fdfacbf36b383b56e3fbedd8314709a645755e121b17bba0a3fc88fc  Realm-Companion-V2.7.2-dev.2-Emerald-Guardian.zip
+da0f2211a1a2c4d41c3782eeadd92efc1c5dea28796787134ef73b2168e69de3  Realm-Companion-V2.7.2-dev.2-Arcane-Dominion.zip
+ae5556049220b86825220f36ed336d66fcd6b4fd60ebfd192ef3674870d75f00  Realm-Companion-V2.7.2-dev.2-Complete-Fantasy-Collection.zip
