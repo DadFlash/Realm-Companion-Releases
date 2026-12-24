@@ -1,5 +1,7 @@
 # Realm Companion for Windows
 
+**[Looking for the Mac beta? Open the Mac page.](MAC.md)**
+
 **[Download Realm Companion for Windows](https://github.com/DadFlash/Realm-Companion-Releases/releases)**
 
 For all five themes, open the link above and click **Download all five themes in one ZIP**. Choose **Extract All** and double-click `START_COMPANION.bat` in the new folder. Ignore the green Code button.
