@@ -1,0 +1,2 @@
+4f649b829256ae1c58e05eedf44cca27f620601da9a6b80976e05c8c3b1c224d  Realm-Companion-2.7.2-dev.8-Mac-arm64.zip
+200710ef935e6078afa11a0f0935df10d2c03a0cb43ecfe3d8ea652dbbfc313e  Realm-Companion-2.7.2-dev.8-Mac-x86_64.zip
