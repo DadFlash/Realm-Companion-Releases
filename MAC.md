@@ -1,6 +1,16 @@
 # Realm Companion for Mac
 
-**Beta status — builds are being tested.** The Mac download links will appear here after verification. Skip the Windows ZIPs and the green Code button.
+## Mac beta 2.7.2-dev.8 · macOS 13 or later
+
+**[Download for Apple silicon (M-series)](https://github.com/DadFlash/Realm-Companion-Releases/releases/download/mac-v2.7.2-dev.8/Realm-Companion-2.7.2-dev.8-Mac-arm64.zip)**
+
+**[Download for Intel Macs](https://github.com/DadFlash/Realm-Companion-Releases/releases/download/mac-v2.7.2-dev.8/Realm-Companion-2.7.2-dev.8-Mac-x86_64.zip)**
+
+[SHA-256 checksums](https://github.com/DadFlash/Realm-Companion-Releases/releases/download/mac-v2.7.2-dev.8/SHA256SUMS.txt) · [Windows version](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.7)
+
+**First Mac beta.** Package integrity and the shared interface have been checked on Linux. Startup on macOS and interaction with the live game remain unverified. These apps are ad hoc signed and have no Apple notarization. macOS may block them.
+
+Download the matching ZIP and checksums. In Terminal, type `shasum -a 256` followed by a space, drag in the ZIP and press Return. Compare all 64 characters with your file’s checksum. Stop if they differ. Only if you trust this verified copy, use **System Settings → Privacy & Security → Open Anyway** after the first launch attempt. Keep system security protections enabled.
 
 Realm Companion runs alongside your installed copy of The Realm. It includes the five fantasy themes, Records, draggable tabs, Atlas, Academy, Workshop and the character and combat tools.
 
