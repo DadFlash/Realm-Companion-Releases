@@ -1,0 +1,41 @@
+name: Publish reviewed Windows dev.11
+on:
+  push:
+    branches: [downloads/v2.7.2-dev.11]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c25763a815601c0a8c74fbd491f3442243d9d143
+          path: previous-downloads
+          persist-credentials: false
+      - name: Reconstruct and verify exact reviewed CI packages
+        run: |
+          (cd previous-downloads && sha256sum -c SHA256SUMS.txt)
+          python reconstruct.py previous-downloads verified
+          (cd verified && sha256sum -c SHA256SUMS.txt)
+      - name: Create draft and verify all downloads before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v2.7.2-dev.11
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace it."
+            exit 1
+          fi
+          gh release create "$tag" --target e22f213ab01163e55aea35758ba6a5272b393c0a --title "Realm Companion V2.7.2-dev.11 — Windows" --notes-file release-notes.md --draft --prerelease
+          gh release upload "$tag" verified/*.zip verified/SHA256SUMS.txt
+          mkdir downloaded
+          gh release download "$tag" --dir downloaded --pattern '*.zip' --pattern SHA256SUMS.txt
+          cmp verified/SHA256SUMS.txt downloaded/SHA256SUMS.txt
+          (cd downloaded && sha256sum -c SHA256SUMS.txt)
+          gh release edit "$tag" --draft=false --prerelease
+          gh release view "$tag" --json url,isDraft,isPrerelease,assets
