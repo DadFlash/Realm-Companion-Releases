@@ -2,9 +2,9 @@
 
 **[Looking for the Mac beta? Open the Mac page.](MAC.md)**
 
-**[Download Realm Companion for Windows](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.7)**
+**[Download Realm Companion for Windows](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.11)**
 
-For all five themes, open the link above and click **Download all five themes in one ZIP**. Choose **Extract All** and double-click `START_COMPANION.bat` in the new folder. Ignore the green Code button.
+[**Download all five themes in one ZIP**](https://github.com/DadFlash/Realm-Companion-Releases/releases/download/v2.7.2-dev.11/Realm-Companion-V2.7.2-dev.11-Complete-Fantasy-Collection.zip). Choose **Extract All** and double-click `START_COMPANION.bat` in the new folder. Ignore the green Code button.
 
 Look for **Pre-release** if you want to test a development build. If there are no releases yet, no download is available. The game is installed separately.
 
