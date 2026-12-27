@@ -1,0 +1,41 @@
+name: Publish reviewed Windows dev.17
+on:
+  push:
+    branches: [downloads/v2.7.2-dev.17]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve prior public packages and verify exact reviewed CI packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir previous-downloads
+          gh release download v2.7.2-dev.11 --dir previous-downloads --pattern '*.zip' --pattern SHA256SUMS.txt
+          (cd previous-downloads && echo 'd5c6ae815916242ee4a4a5ae41e2e4ccc6083631b28a47e1ef78aa276037eead  SHA256SUMS.txt' | sha256sum -c - && sha256sum -c SHA256SUMS.txt)
+          python reconstruct.py previous-downloads verified
+          (cd verified && sha256sum -c SHA256SUMS.txt)
+      - name: Create draft and verify all downloads before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v2.7.2-dev.17
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace it."
+            exit 1
+          fi
+          gh release create "$tag" --target 343e2b4786673c8e544a31b70372a87c28dc3e12 --title "Realm Companion V2.7.2-dev.17 — Windows" --notes-file release-notes.md --draft --prerelease
+          gh release upload "$tag" verified/*.zip verified/SHA256SUMS.txt
+          mkdir downloaded
+          gh release download "$tag" --dir downloaded --pattern '*.zip' --pattern SHA256SUMS.txt
+          cmp verified/SHA256SUMS.txt downloaded/SHA256SUMS.txt
+          (cd downloaded && sha256sum -c SHA256SUMS.txt)
+          gh release edit "$tag" --draft=false --prerelease
+          gh release view "$tag" --json url,isDraft,isPrerelease,assets
