@@ -6,7 +6,7 @@ Unofficial player tool for The Realm Online. All six themes included. Requires a
 
 1. Right-click the ZIP and choose **Extract All** into a new folder.
 2. Open the extracted folder and double-click **Play Realm Companion.bat**. Leave **Files** beside it.
-3. Open **START HERE.txt** for a quick tour. First setup may prompt you to install Python.
+3. Open **START HERE.txt** for a quick tour or the [illustrated Field Guide](https://github.com/DadFlash/Realm-Companion-Releases/blob/Windows-Dev36.9/Realm-Companion-Field-Guide.pdf) beside the launcher for step-by-step instructions. First setup may prompt you to install Python.
 
 New player? Try **Academy**. Looking for a dungeon? Open **World Map**. Combat tracking is optional.
 
