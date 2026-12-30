@@ -1,6 +1,6 @@
 # Realm Companion for Windows
 
-**[Download Dev.36.1 for Windows · Quick Start](https://github.com/DadFlash/Realm-Companion-Releases/archive/refs/heads/Windows-Dev36.1.zip)**
+**[Download Dev.36.2 for Windows · Quick Start](https://github.com/DadFlash/Realm-Companion-Releases/archive/refs/heads/Windows-Dev36.2.zip)**
 
 All six themes are included. This is a tester build. Install the game separately.
 
@@ -12,4 +12,4 @@ Start with **New Player Academy**. The database and skins work without Tesseract
 
 To roll back, close both programs, restore your backup if necessary and launch your old copy. Keep backups private.
 
-[Mac beta](MAC.md) · Previous Windows builds [Dev.31](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.31) and [Dev.27](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.27)
+[Mac beta](MAC.md) · Previous Windows builds [Dev.36.1](https://github.com/DadFlash/Realm-Companion-Releases/archive/refs/heads/Windows-Dev36.1.zip), [Dev.31](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.31) and [Dev.27](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.27)
