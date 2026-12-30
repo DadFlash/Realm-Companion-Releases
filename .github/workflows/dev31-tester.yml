@@ -1,0 +1,30 @@
+name: Verified Windows tester prerelease Dev.31
+on:
+  push:
+    branches: ['tester/dev31']
+permissions:
+  contents: write
+jobs:
+  preview:
+    if: github.repository == 'DadFlash/Realm-Companion-Releases'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Windows collection, publish prerelease and download it again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat parts/part-* > Realm-Companion-V2.7.2-dev.31-Complete-Fantasy-Collection.zip
+          echo "616e23cd3957b7d785e7820ecf3831b6d84f328a8661cdb7f5584290759e5d01  Realm-Companion-V2.7.2-dev.31-Complete-Fantasy-Collection.zip" | sha256sum -c -
+          unzip -tq Realm-Companion-V2.7.2-dev.31-Complete-Fantasy-Collection.zip
+          test "$(unzip -p Realm-Companion-V2.7.2-dev.31-Complete-Fantasy-Collection.zip VERSION)" = "2.7.2-dev.31"
+          gh release create v2.7.2-dev.31 --draft --prerelease --target 85c5f5ecb9ecb5c65c913ebb372e3931f9de50ce --title "Realm Companion 2.7.2-dev.31 • Windows tester preview" --notes-file TESTERS.md Realm-Companion-V2.7.2-dev.31-Complete-Fantasy-Collection.zip SHA256SUMS.txt
+          gh release download v2.7.2-dev.31 --dir verify
+          (cd verify && echo "616e23cd3957b7d785e7820ecf3831b6d84f328a8661cdb7f5584290759e5d01  Realm-Companion-V2.7.2-dev.31-Complete-Fantasy-Collection.zip" | sha256sum -c - && sha256sum -c SHA256SUMS.txt)
+          gh release edit v2.7.2-dev.31 --draft=false --prerelease --latest=false
+          gh release view v2.7.2-dev.31 --json url,isDraft,isPrerelease
+          gh release download v2.7.2-dev.31 --dir published
+          (cd published && echo "616e23cd3957b7d785e7820ecf3831b6d84f328a8661cdb7f5584290759e5d01  Realm-Companion-V2.7.2-dev.31-Complete-Fantasy-Collection.zip" | sha256sum -c -)
