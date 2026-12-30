@@ -1,0 +1,96 @@
+name: Verified Windows tester prerelease Dev.36
+on:
+  push:
+    branches: ['tester/dev36']
+permissions:
+  contents: write
+jobs:
+  desktop:
+    if: github.repository == 'DadFlash/Realm-Companion-Releases'
+    permissions:
+      contents: read
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow mss
+      - shell: bash
+        run: |
+          set -eu
+          cat parts/part-* > Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip
+          sha256sum -c SHA256SUMS.txt
+          unzip -q Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip -d package
+          cd package
+          python - <<'PY'
+          import os, tempfile, tkinter as tk
+          os.environ['LOCALAPPDATA']=tempfile.mkdtemp()
+          import companion
+          root=tk.Tk()
+          errors=[]
+          root.report_callback_exception=lambda *a:errors.append(a)
+          app=companion.Companion(root)
+          root.update()
+          app.studio.routes['Enchanting']()
+          root.update()
+          p=app.enchant_planner
+          p.sdm.set('180')
+          p.level.set('4')
+          root.update()
+          assert len(p.c.find_withtag('rate'))==54
+          assert '50%' in [p.result.itemcget(i,'text') for i in p.result.find_all() if p.result.type(i)=='text']
+          p.switch()
+          assert len(p.c.find_withtag('rate'))==228
+          app.studio.routes['Spellbook']()
+          root.update()
+          book=app.grimoire
+          before=book.page
+          book.turn(1)
+          root.after(2500,root.quit)
+          root.mainloop()
+          assert book.page==(before+1)%len(book.schools) and not book.c.find_withtag('curl')
+          root.destroy()
+          assert not errors,errors
+          print("Windows package launch, Enchanting and Spellbook passed")
+          PY
+  preview:
+    needs: desktop
+    if: github.repository == 'DadFlash/Realm-Companion-Releases'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Windows collection, publish prerelease and download it again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat parts/part-* > Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip
+          echo "a5a1937d8f745b9d6b24ffd177821d5e929566ea0a7034306263f4eb3d08440c  Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip" | sha256sum -c -
+          unzip -tq Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip
+          test "$(unzip -p Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip VERSION)" = "2.7.2-dev.36"
+          gh release create v2.7.2-dev.36 --draft --prerelease --target 80376b0826eb34acd8af9ec05cadbb76fdd51fdf --title "Realm Companion 2.7.2-dev.36 • Windows tester preview" --notes-file TESTERS.md Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip SHA256SUMS.txt
+          gh release download v2.7.2-dev.36 --dir verify
+          (cd verify && echo "a5a1937d8f745b9d6b24ffd177821d5e929566ea0a7034306263f4eb3d08440c  Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip" | sha256sum -c - && sha256sum -c SHA256SUMS.txt)
+          gh release edit v2.7.2-dev.36 --draft=false --prerelease --latest=false
+          gh release view v2.7.2-dev.36 --json url,isDraft,isPrerelease
+          gh release download v2.7.2-dev.36 --dir published
+          (cd published && echo "a5a1937d8f745b9d6b24ffd177821d5e929566ea0a7034306263f4eb3d08440c  Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip" | sha256sum -c -)
+
+          # Update only existing Windows links after the public download passes the checksum check.
+          gh api "repos/$GITHUB_REPOSITORY/contents/README.md?ref=main" > readme.json
+          python - <<'PY'
+          import json,base64
+          current=json.load(open('readme.json'))
+          text=base64.b64decode(current['content']).decode()
+          if text.count('dev.31')==3 and 'dev.36' not in text:
+              new=text.replace('dev.31','dev.36')
+              payload=dict(branch='main',sha=current['sha'],message='Feature the verified Windows Dev.36 tester download',content=base64.b64encode(new.encode()).decode())
+              with open('update.json','w') as out:json.dump(payload,out)
+          PY
+          if test -f update.json; then gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/README.md" --input update.json --silent; fi
