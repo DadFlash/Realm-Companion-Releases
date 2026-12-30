@@ -2,13 +2,15 @@
 
 **[Looking for the Mac beta? Open the Mac page.](MAC.md)**
 
-**[Download Realm Companion for Windows](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.17)**
+**[Download Realm Companion for Windows](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.31)**
 
-[**Download all five themes in one ZIP**](https://github.com/DadFlash/Realm-Companion-Releases/releases/download/v2.7.2-dev.17/Realm-Companion-V2.7.2-dev.17-Complete-Fantasy-Collection.zip). Choose **Extract All** and double-click `START_COMPANION.bat` in the new folder. Ignore the green Code button.
+[**Download all six themes in one ZIP**](https://github.com/DadFlash/Realm-Companion-Releases/releases/download/v2.7.2-dev.31/Realm-Companion-V2.7.2-dev.31-Complete-Fantasy-Collection.zip). Choose **Extract All** and double-click `START_COMPANION.bat` in the new folder. Ignore the green Code button.
 
-Look for **Pre-release** if you want to test a development build. If there are no releases yet, no download is available. The game is installed separately.
+**[Previous Windows build · Dev.27](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.27)**
 
-1. Open **Assets** under the version you want. Choose **Complete-Fantasy-Collection.zip** at the end of the filename for all five themes, or one named theme for a smaller download. Both include the same Companion features. Skip GitHub's Source code links.
+Both Windows builds are tester prereleases. The game is installed separately.
+
+1. Choose the Complete Fantasy Collection ZIP under **Assets**. Skip GitHub's source code links.
 2. Save the ZIP and **SHA256SUMS.txt** from that same release. In the download folder open PowerShell and run `Get-FileHash .\Realm-Companion-*.zip -Algorithm SHA256`. Compare all 64 characters for your filename with the checksum list, ignoring uppercase and lowercase. Stop if they differ.
 3. Close all copies of Realm and Companion. If upgrading, copy the entire `%LOCALAPPDATA%\RealmCompanion` folder somewhere safe and keep your previous program folder.
 4. Right-click the ZIP, choose **Extract All** into a new folder, then double-click **START_COMPANION.bat**. Keep the console open. Review any Python and dependency prompts. Database and skins work without Tesseract OCR.
