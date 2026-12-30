@@ -1,0 +1,121 @@
+name: Verified Windows tester prerelease Dev.36.2
+on:
+  push:
+    branches: ['tester/dev362']
+permissions:
+  contents: write
+jobs:
+  desktop:
+    if: github.repository == 'DadFlash/Realm-Companion-Releases'
+    permissions:
+      contents: read
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow mss
+      - shell: bash
+        run: |
+          set -eu
+          cat parts/part-* > Realm-Companion-V2.7.2-dev.36.2-Complete-Fantasy-Collection.zip
+          python - <<'PY'
+          from zipfile import ZipFile,ZipInfo
+          from pathlib import Path
+          def entry(name):
+              z=ZipInfo(name)
+              z.create_system=3
+              return z
+          with ZipFile('Realm-Companion-Dev36.2-Quick-Start.zip','w') as z:
+              z.writestr(entry('Play Realm Companion.bat'),Path('player/launcher.txt').read_text().replace('\n','\r\n').encode('ascii'))
+              z.writestr(entry('Files/Companion.pack'),Path('Realm-Companion-V2.7.2-dev.36.2-Complete-Fantasy-Collection.zip').read_bytes())
+          PY
+          sha256sum -c SHA256SUMS.txt
+          unzip -q Realm-Companion-Dev36.2-Quick-Start.zip -d extracted
+          unzip -q extracted/Files/Companion.pack -d package
+          cd package
+          python - <<'PY'
+          import os, tempfile, tkinter as tk
+          os.environ['LOCALAPPDATA']=tempfile.mkdtemp()
+          import companion
+          root=tk.Tk()
+          errors=[]
+          root.report_callback_exception=lambda *a:errors.append(a)
+          app=companion.Companion(root)
+          root.update()
+          app.studio.routes['Enchanting']()
+          root.update()
+          p=app.enchant_planner
+          p.sdm.set('180')
+          p.level.set('4')
+          root.update()
+          assert len(p.c.find_withtag('rate'))+len(p.c.find_withtag('unknown'))==54
+          assert '50%' in [p.result.itemcget(i,'text') for i in p.result.find_all() if p.result.type(i)=='text']
+          p.switch()
+          assert len(p.c.find_withtag('rate'))==228 and len(p.c.find_withtag('unknown'))==12
+          app.studio.routes['Spellbook']()
+          root.update()
+          book=app.grimoire
+          assert book.schools[:5]=="Thaumaturgy Mysticism Elementalism Sorcery Necromancy".split(),book.schools
+          before=book.page
+          book.turn(1)
+          root.after(2500,root.quit)
+          root.mainloop()
+          assert book.page==(before+1)%len(book.schools) and not book.c.find_withtag('curl')
+          root.destroy()
+          assert not errors,errors
+          print("Windows package launch, Enchanting and Spellbook passed")
+          PY
+  preview:
+    needs: desktop
+    if: github.repository == 'DadFlash/Realm-Companion-Releases'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Windows collection, publish prerelease and download it again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat parts/part-* > Realm-Companion-V2.7.2-dev.36.2-Complete-Fantasy-Collection.zip
+          python - <<'PY'
+          from zipfile import ZipFile,ZipInfo
+          from pathlib import Path
+          def entry(name):
+              z=ZipInfo(name)
+              z.create_system=3
+              return z
+          with ZipFile('Realm-Companion-Dev36.2-Quick-Start.zip','w') as z:
+              z.writestr(entry('Play Realm Companion.bat'),Path('player/launcher.txt').read_text().replace('\n','\r\n').encode('ascii'))
+              z.writestr(entry('Files/Companion.pack'),Path('Realm-Companion-V2.7.2-dev.36.2-Complete-Fantasy-Collection.zip').read_bytes())
+          PY
+          sha256sum -c SHA256SUMS.txt
+          echo "4e57624f9005f27b9ad01b069fed9d11a426e3b43c32e756c51224c8650a8bc9  Realm-Companion-V2.7.2-dev.36.2-Complete-Fantasy-Collection.zip" | sha256sum -c -
+          unzip -tq Realm-Companion-V2.7.2-dev.36.2-Complete-Fantasy-Collection.zip
+          test "$(unzip -p Realm-Companion-V2.7.2-dev.36.2-Complete-Fantasy-Collection.zip VERSION)" = "2.7.2-dev.36.2"
+          gh release create v2.7.2-dev.36.2 --draft --prerelease --target e7de9f9979191e305d69158d978cddc645175282 --title "Realm Companion 2.7.2-dev.36.2 • Windows tester preview" --notes-file TESTERS.md Realm-Companion-Dev36.2-Quick-Start.zip Realm-Companion-V2.7.2-dev.36.2-Complete-Fantasy-Collection.zip SHA256SUMS.txt
+          gh release download v2.7.2-dev.36.2 --dir verify
+          (cd verify && echo "4e57624f9005f27b9ad01b069fed9d11a426e3b43c32e756c51224c8650a8bc9  Realm-Companion-V2.7.2-dev.36.2-Complete-Fantasy-Collection.zip" | sha256sum -c - && sha256sum -c SHA256SUMS.txt)
+          gh release edit v2.7.2-dev.36.2 --draft=false --prerelease --latest=false
+          gh release view v2.7.2-dev.36.2 --json url,isDraft,isPrerelease
+          gh release download v2.7.2-dev.36.2 --dir published
+          (cd published && sha256sum -c SHA256SUMS.txt)
+
+          gh api "repos/$GITHUB_REPOSITORY/contents/README.md?ref=main" > readme.json
+          python - <<'PY'
+          import json,base64
+          current=json.load(open('readme.json'))
+          text=base64.b64decode(current['content']).decode()
+          old='https://github.com/DadFlash/Realm-Companion-Releases/archive/refs/heads/Windows-Dev36.2.zip'
+          if old in text:
+              new=text.replace(old,'https://github.com/DadFlash/Realm-Companion-Releases/releases/download/v2.7.2-dev.36.2/Realm-Companion-Dev36.2-Quick-Start.zip').replace('open the extracted folder and then the folder inside it','open the extracted folder')
+              payload=dict(branch='main',sha=current['sha'],message='Use the verified Dev.36.2 Quick Start asset',content=base64.b64encode(new.encode()).decode())
+              with open('update.json','w') as out:json.dump(payload,out)
+          PY
+          if test -f update.json; then gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/README.md" --input update.json --silent; fi
