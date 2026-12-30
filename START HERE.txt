@@ -1,4 +1,4 @@
-REALM COMPANION  |  WINDOWS  |  DEV 36.9
+REALM COMPANION  |  WINDOWS  |  2.7.2-dev.36.10
 
 Open Realm-Companion-Field-Guide.pdf beside this file for illustrated steps.
 
@@ -7,6 +7,16 @@ FIRST TIME?
 2. Open the extracted folder. Double-click Play Realm Companion.bat.
 3. Leave Files beside it. First launch may take a minute. If asked,
    review the Python setup prompt. Use the same Play file every time.
+
+ADD YOUR FIRST CHARACTER
+1. On Dashboard or Armory click + Add Your First Character.
+2. Pick a name or type it exactly. Click Add & Sync.
+3. If prompted, click Choose Profile Folder and select Pictures >
+   Despothes Grove > your character > Profile. Check OneDrive too.
+   Look for sheet.png and combat.png. Click Add & Sync again.
+Need OCR? Open OCR setup and follow the English Tesseract prompts.
+No files yet? Save name only. Use Dashboard > Party portraits later
+to link folders or add up to six. Tracking is separate.
 
 NEW TO THE GAME? Open Academy for starting gear and where to go.
 Need directions? Open World Map and pick a destination.
