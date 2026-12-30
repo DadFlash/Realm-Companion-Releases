@@ -1,5 +1,7 @@
 REALM COMPANION  |  WINDOWS  |  DEV 36.9
 
+Open Realm-Companion-Field-Guide.pdf beside this file for illustrated steps.
+
 FIRST TIME?
 1. Right-click the downloaded ZIP and choose Extract All.
 2. Open the extracted folder. Double-click Play Realm Companion.bat.
