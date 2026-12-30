@@ -1,19 +1,15 @@
 # Realm Companion for Windows
 
-**[Looking for the Mac beta? Open the Mac page.](MAC.md)**
+**[Download Dev.36.1 for Windows · Quick Start](https://github.com/DadFlash/Realm-Companion-Releases/archive/refs/heads/Windows-Dev36.1.zip)**
 
-**[Download Realm Companion for Windows](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.31)**
+All six themes are included. This is a tester build. Install the game separately.
 
-[**Download all six themes in one ZIP**](https://github.com/DadFlash/Realm-Companion-Releases/releases/download/v2.7.2-dev.31/Realm-Companion-V2.7.2-dev.31-Complete-Fantasy-Collection.zip). Choose **Extract All** and double-click `START_COMPANION.bat` in the new folder. Ignore the green Code button.
+1. Close Realm and Companion. If upgrading, back up `%LOCALAPPDATA%\RealmCompanion` and keep your old program folder.
+2. Download Quick Start above. Choose **Extract All** into a new folder, then open the extracted folder and then the folder inside it.
+3. Double-click **`Play Realm Companion.bat`**. Keep **Files** beside it. The launcher checks the package before setup. Review any Python or dependency prompts.
 
-**[Previous Windows build · Dev.27](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.27)**
+Start with **New Player Academy**. The database and skins work without Tesseract OCR.
 
-Both Windows builds are tester prereleases. The game is installed separately.
+To roll back, close both programs, restore your backup if necessary and launch your old copy. Keep backups private.
 
-1. Choose the Complete Fantasy Collection ZIP under **Assets**. Skip GitHub's source code links.
-2. Save the ZIP and **SHA256SUMS.txt** from that same release. In the download folder open PowerShell and run `Get-FileHash .\Realm-Companion-*.zip -Algorithm SHA256`. Compare all 64 characters for your filename with the checksum list, ignoring uppercase and lowercase. Stop if they differ.
-3. Close all copies of Realm and Companion. If upgrading, copy the entire `%LOCALAPPDATA%\RealmCompanion` folder somewhere safe and keep your previous program folder.
-4. Right-click the ZIP, choose **Extract All** into a new folder, then double-click **START_COMPANION.bat**. Keep the console open. Review any Python and dependency prompts. Database and skins work without Tesseract OCR.
-5. Start with **Realm Database → New Player Academy**. See **START-HERE.txt** for optional themes, tracking and labels.
-
-For a checked side-by-side installation, run **INSTALL_OR_UPDATE.bat** from the extracted folder with all clients closed. Select the original ZIP and checksum file. To roll back, close everything, restore the previous data backup if necessary using that same tool, then launch your previous folder. Keep backups private.
+[Mac beta](MAC.md) · Previous Windows builds [Dev.31](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.31) and [Dev.27](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.27)
