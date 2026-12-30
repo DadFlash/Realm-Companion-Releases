@@ -11,3 +11,5 @@ Close Companion. Keep your previous folder and back up `%LOCALAPPDATA%\RealmComp
 - **Academy and Search All** — Follow suggested hunts into the Atlas and look up community abbreviations. Existing directions are preserved.
 
 This is an unofficial Windows prerelease. Historical data and estimated combat values may differ from the live game. The SHA256SUMS.txt file below is for checking the download.
+
+**SHA-256** `a5a1937d8f745b9d6b24ffd177821d5e929566ea0a7034306263f4eb3d08440c`
