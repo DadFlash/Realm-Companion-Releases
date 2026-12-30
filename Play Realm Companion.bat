@@ -2,20 +2,20 @@
 setlocal EnableExtensions DisableDelayedExpansion
 title Realm Companion
 set "RC_SOURCE=%~dp0Files"
-set "RC_DEST=%LOCALAPPDATA%\RealmCompanionApps\2.7.2-dev.36.1-ff8dcc43ce"
+set "RC_DEST=%LOCALAPPDATA%\RealmCompanionApps\2.7.2-dev.36.2-4e57624f90"
 set "RC_HOME=%LOCALAPPDATA%\RealmCompanion"
 set "LOG=%RC_HOME%\setup.log"
 if not exist "%RC_HOME%" mkdir "%RC_HOME%"
 if exist "%RC_DEST%\companion.py" if exist "%RC_DEST%\setup_companion.py" goto ready
 if not exist "%RC_SOURCE%" goto missing
 echo Preparing Realm Companion for first use. This happens once per version.
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $tmp=[IO.Path]::GetTempFileName(); try {$stream=[IO.File]::OpenWrite($tmp); try {foreach ($i in 0..57) {$path=Join-Path $env:RC_SOURCE ('part-{0:D3}' -f $i);$bytes=[IO.File]::ReadAllBytes($path);$stream.Write($bytes,0,$bytes.Length)}} finally {$stream.Dispose()}; if ((Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash -ne 'ff8dcc43ce4246d85b331581c1086321a3a77890880bddbb408837e4fc341043') {throw 'Damaged download. Download the ZIP again.'}; Add-Type -AssemblyName System.IO.Compression.FileSystem; $stage=$env:RC_DEST+'-'+[guid]::NewGuid(); try {[IO.Compression.ZipFile]::ExtractToDirectory($tmp,$stage); [IO.Directory]::Move($stage,$env:RC_DEST)} finally {if ([IO.Directory]::Exists($stage)) {[IO.Directory]::Delete($stage,$true)}}} finally {[IO.File]::Delete($tmp)}"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $tmp=[IO.Path]::GetTempFileName(); try {$stream=[IO.File]::OpenWrite($tmp); try {foreach ($i in 0..57) {$path=Join-Path $env:RC_SOURCE ('part-{0:D3}' -f $i);$bytes=[IO.File]::ReadAllBytes($path);$stream.Write($bytes,0,$bytes.Length)}} finally {$stream.Dispose()}; if ((Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash -ne '4e57624f9005f27b9ad01b069fed9d11a426e3b43c32e756c51224c8650a8bc9') {throw 'Damaged download. Download the ZIP again.'}; Add-Type -AssemblyName System.IO.Compression.FileSystem; $stage=$env:RC_DEST+'-'+[guid]::NewGuid(); try {[IO.Compression.ZipFile]::ExtractToDirectory($tmp,$stage); [IO.Directory]::Move($stage,$env:RC_DEST)} finally {if ([IO.Directory]::Exists($stage)) {[IO.Directory]::Delete($stage,$true)}}} finally {[IO.File]::Delete($tmp)}"
 if errorlevel 1 goto failed
 :ready
 pushd "%RC_DEST%" || goto failed
 if exist "%LOCALAPPDATA%\Programs\Tesseract-OCR\tesseract.exe" set "REALM_COMPANION_OCR=%LOCALAPPDATA%\Programs\Tesseract-OCR\tesseract.exe"
 echo Starting Realm Companion...
-echo Realm Companion 2.7.2-dev.36.1-ff8dcc43ce %date% %time% >"%LOG%"
+echo Realm Companion 2.7.2-dev.36.2-4e57624f90 %date% %time% >"%LOG%"
 set "PYEXE="
 for %%V in (312 313 314 311 310 315) do if not defined PYEXE call :runtime "%RC_HOME%\runtime-%%V\Scripts\python.exe"
 if defined PYEXE goto launch
