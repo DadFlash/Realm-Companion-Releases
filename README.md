@@ -1,15 +1,15 @@
 # Realm Companion for Windows
 
-**[Download Dev.36.2 for Windows · Quick Start](https://github.com/DadFlash/Realm-Companion-Releases/archive/refs/heads/Windows-Dev36.2.zip)**
+**[Download Dev.36.9 for Windows · Quick Start](https://github.com/DadFlash/Realm-Companion-Releases/archive/refs/heads/Windows-Dev36.9.zip)**
 
-All six themes are included. This is a tester build. Install the game separately.
+Unofficial player tool for The Realm Online. All six themes included. Requires a separate game installation to play.
 
-1. Close Realm and Companion. If upgrading, back up `%LOCALAPPDATA%\RealmCompanion` and keep your old program folder.
-2. Download Quick Start above. Choose **Extract All** into a new folder, then open the extracted folder and then the folder inside it.
-3. Double-click **`Play Realm Companion.bat`**. Keep **Files** beside it. The launcher checks the package before setup. Review any Python or dependency prompts.
+1. Right-click the ZIP and choose **Extract All** into a new folder.
+2. Open the extracted folder and double-click **Play Realm Companion.bat**. Leave **Files** beside it.
+3. Open **START HERE.txt** for a quick tour. First setup may prompt you to install Python.
 
-Start with **New Player Academy**. The database and skins work without Tesseract OCR.
+New player? Try **Academy**. Looking for a dungeon? Open **World Map**. Combat tracking is optional.
 
-To roll back, close both programs, restore your backup if necessary and launch your old copy. Keep backups private.
+Upgrading? Close both apps first. Back up `%LOCALAPPDATA%\RealmCompanion` privately and keep your previous program folder for rollback.
 
-[Mac beta](MAC.md) · Previous Windows builds [Dev.36.1](https://github.com/DadFlash/Realm-Companion-Releases/archive/refs/heads/Windows-Dev36.1.zip), [Dev.31](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.31) and [Dev.27](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.27)
+[Mac beta](MAC.md) · [Previous Windows build](https://github.com/DadFlash/Realm-Companion-Releases/archive/refs/heads/Windows-Dev36.2.zip) · [Dev.27](https://github.com/DadFlash/Realm-Companion-Releases/releases/tag/v2.7.2-dev.27)
