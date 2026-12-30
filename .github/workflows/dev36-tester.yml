@@ -23,8 +23,20 @@ jobs:
         run: |
           set -eu
           cat parts/part-* > Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip
+          python - <<'PY'
+          from zipfile import ZipFile,ZipInfo
+          from pathlib import Path
+          def entry(name):
+              z=ZipInfo(name)
+              z.create_system=3
+              return z
+          with ZipFile('Realm-Companion-Dev36-Quick-Start.zip','w') as z:
+              z.writestr(entry('Play Realm Companion.bat'),Path('player/launcher.txt').read_text().replace('\n','\r\n').encode('ascii'))
+              z.writestr(entry('Files/Companion.pack'),Path('Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip').read_bytes())
+          PY
           sha256sum -c SHA256SUMS.txt
-          unzip -q Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip -d package
+          unzip -q Realm-Companion-Dev36-Quick-Start.zip -d extracted
+          unzip -q extracted/Files/Companion.pack -d package
           cd package
           python - <<'PY'
           import os, tempfile, tkinter as tk
@@ -71,16 +83,28 @@ jobs:
         run: |
           set -eu
           cat parts/part-* > Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip
+          python - <<'PY'
+          from zipfile import ZipFile,ZipInfo
+          from pathlib import Path
+          def entry(name):
+              z=ZipInfo(name)
+              z.create_system=3
+              return z
+          with ZipFile('Realm-Companion-Dev36-Quick-Start.zip','w') as z:
+              z.writestr(entry('Play Realm Companion.bat'),Path('player/launcher.txt').read_text().replace('\n','\r\n').encode('ascii'))
+              z.writestr(entry('Files/Companion.pack'),Path('Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip').read_bytes())
+          PY
+          sha256sum -c SHA256SUMS.txt
           echo "a5a1937d8f745b9d6b24ffd177821d5e929566ea0a7034306263f4eb3d08440c  Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip" | sha256sum -c -
           unzip -tq Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip
           test "$(unzip -p Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip VERSION)" = "2.7.2-dev.36"
-          gh release create v2.7.2-dev.36 --draft --prerelease --target 80376b0826eb34acd8af9ec05cadbb76fdd51fdf --title "Realm Companion 2.7.2-dev.36 • Windows tester preview" --notes-file TESTERS.md Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip SHA256SUMS.txt
+          gh release create v2.7.2-dev.36 --draft --prerelease --target 80376b0826eb34acd8af9ec05cadbb76fdd51fdf --title "Realm Companion 2.7.2-dev.36 • Windows tester preview" --notes-file TESTERS.md Realm-Companion-Dev36-Quick-Start.zip Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip SHA256SUMS.txt
           gh release download v2.7.2-dev.36 --dir verify
           (cd verify && echo "a5a1937d8f745b9d6b24ffd177821d5e929566ea0a7034306263f4eb3d08440c  Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip" | sha256sum -c - && sha256sum -c SHA256SUMS.txt)
           gh release edit v2.7.2-dev.36 --draft=false --prerelease --latest=false
           gh release view v2.7.2-dev.36 --json url,isDraft,isPrerelease
           gh release download v2.7.2-dev.36 --dir published
-          (cd published && echo "a5a1937d8f745b9d6b24ffd177821d5e929566ea0a7034306263f4eb3d08440c  Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip" | sha256sum -c -)
+          (cd published && sha256sum -c SHA256SUMS.txt)
 
           # Update only existing Windows links after the public download passes the checksum check.
           gh api "repos/$GITHUB_REPOSITORY/contents/README.md?ref=main" > readme.json
@@ -89,7 +113,8 @@ jobs:
           current=json.load(open('readme.json'))
           text=base64.b64decode(current['content']).decode()
           if text.count('dev.31')==3 and 'dev.36' not in text:
-              new=text.replace('dev.31','dev.36')
+              new=text.replace('dev.31','dev.36').replace('Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip','Realm-Companion-Dev36-Quick-Start.zip').replace('START_COMPANION.bat','Play Realm Companion.bat')
+              new=new[:new.index('1. Choose the Complete')] + '1. Download **Quick Start** above.\n2. Choose **Extract All**.\n3. Double-click **Play Realm Companion.bat**. Keep the Files folder beside it.\n\nFirst use prepares the application automatically. Missing Python or required libraries may need installation. OCR is optional in Companion. Keep the complete collection ZIP for manual maintenance only.\n\n' + new[new.index('5. Start with'):].replace('5. Start with','Start with').replace('from the extracted folder','from the extracted Complete Fantasy Collection folder')
               payload=dict(branch='main',sha=current['sha'],message='Feature the verified Windows Dev.36 tester download',content=base64.b64encode(new.encode()).decode())
               with open('update.json','w') as out:json.dump(payload,out)
           PY

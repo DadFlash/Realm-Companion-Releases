@@ -1,8 +1,12 @@
-## Windows • Community tester build
+## Realm Companion for Windows
 
-[Download Realm Companion with all six themes](https://github.com/DadFlash/Realm-Companion-Releases/releases/download/v2.7.2-dev.36/Realm-Companion-V2.7.2-dev.36-Complete-Fantasy-Collection.zip)
+[**Download Quick Start**](https://github.com/DadFlash/Realm-Companion-Releases/releases/download/v2.7.2-dev.36/Realm-Companion-Dev36-Quick-Start.zip)
 
-Close Companion. Keep your previous folder and back up `%LOCALAPPDATA%\RealmCompanion`. Right-click the downloaded ZIP, choose **Extract All** into a new folder, then double-click **START_COMPANION.bat**. Allow time for the first launch. The Realm game is installed separately. Use the named collection above and skip GitHub’s automatic source archives.
+1. Download the ZIP above.
+2. Choose **Extract All**.
+3. Double-click **Play Realm Companion.bat**.
+
+Leave **Files** beside the launcher. First use prepares the app once. If Python or required libraries are missing, approve their installation. Optional OCR is available inside Companion. The separate Complete Fantasy Collection is for maintenance and updates.
 
 ### What to try
 - **Enchanting** — Enter the SDM shown in game and pick the next enchant level, or click a table cell. The selected chance stays readable on hover. Switch between nine nearby rows and all 38. These are historical estimates. Missing values stay unknown.
@@ -11,5 +15,3 @@ Close Companion. Keep your previous folder and back up `%LOCALAPPDATA%\RealmComp
 - **Academy and Search All** — Follow suggested hunts into the Atlas and look up community abbreviations. Existing directions are preserved.
 
 This is an unofficial Windows prerelease. Historical data and estimated combat values may differ from the live game. The SHA256SUMS.txt file below is for checking the download.
-
-**SHA-256** `a5a1937d8f745b9d6b24ffd177821d5e929566ea0a7034306263f4eb3d08440c`
