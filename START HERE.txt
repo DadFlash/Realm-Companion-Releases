@@ -1,0 +1,40 @@
+REALM COMPANION  |  WINDOWS  |  DEV 36.9
+
+FIRST TIME?
+1. Right-click the downloaded ZIP and choose Extract All.
+2. Open the extracted folder. Double-click Play Realm Companion.bat.
+3. Leave Files beside it. First launch may take a minute. If asked,
+   review the Python setup prompt. Use the same Play file every time.
+
+NEW TO THE GAME? Open Academy for starting gear and where to go.
+Need directions? Open World Map and pick a destination.
+You can browse guides and maps without setting up combat tracking.
+
+FIND YOUR WAY
+Dashboard          See party rankings. Select a portrait to change focus.
+Character & Gear   Choose a character. Sync Character reads a saved profile.
+Armory             Inspect gear. Click an empty slot to equip an item locally.
+Workshop           Try a build without changing your active gear.
+World Map          Find places, routes and available dungeon guides.
+Spellbook          Select a school, then a spell to see its details.
+Enchanting         Check success rates. Player rituals are unverified.
+Academy            Learn the basics and plan your first adventures.
+Realm Database     Browse items, enemies and other game information.
+Search All         Find a name across categories.
+Combat             Read tactics or review individual combat and recovery.
+Compare            Pin a session and compare it with another.
+Records            Review saved results over time.
+Dungeon leaderboard  Compare recorded runs.
+Skins & Labels     Change the look of Companion and customize game skins.
+Settings           Choose visible stats, capture options and updates.
+
+READY TO TRACK A FIGHT?
+Open the game separately or use Start the Realm. Choose your installed
+game launcher if asked. Sign in through Realm. Enter your character name
+under Tracking. Open Room controls > Teach Room and select the game chat
+area with combat messages. Start OCR reads that area. Pause OCR stops it.
+
+Quick Start        Set your XP, health and weapon tracking.
+Dashboard Settings Choose the selected character's role and stats.
+
+NEED HELP?  https://discord.gg/cPKxQg867
