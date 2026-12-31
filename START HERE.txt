@@ -1,4 +1,4 @@
-REALM COMPANION  |  WINDOWS  |  2.7.2-dev.36.10
+REALM COMPANION  |  WINDOWS  |  2.7.2-dev.37
 
 Open Realm-Companion-Field-Guide.pdf beside this file for illustrated steps.
 
@@ -48,5 +48,12 @@ area with combat messages. Start OCR reads that area. Pause OCR stops it.
 
 Quick Start        Set your XP, health and weapon tracking.
 Dashboard Settings Choose the selected character's role and stats.
+
+BETA 37 | COMPARE EACH ROUND
+Dashboard: use the menu above the bars. Spell dmg / round counts every
+detected round in clean, completed fights, even when you did not cast.
+Battle Reference: DMG / RD counts only caster-rounds using that spell.
+Hover for the best single hit, caster, target and time recorded locally.
+Click + on missing artwork to link a local image. Game sprites take priority.
 
 NEED HELP?  https://discord.gg/cPKxQg867
